@@ -2,7 +2,7 @@ import type { LinkItem } from "@/data/profile";
 
 type Props = {
   link: LinkItem;
-  clicks?: number;
+  clicks: number;
   onClick: (id: string) => void;
 };
 
@@ -23,11 +23,9 @@ export default function LinkCard({ link, clicks, onClick }: Props) {
           </p>
         )}
       </div>
-      {typeof clicks === "number" && (
-        <span className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2.5 py-1 text-[11px] font-medium tabular-nums text-stone-500 dark:bg-white/10 dark:text-stone-400">
-          {clicks.toLocaleString("ko-KR")}회
-        </span>
-      )}
+      <span className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/60 px-2.5 py-1 text-[11px] font-medium tabular-nums text-stone-500 dark:bg-white/10 dark:text-stone-400">
+        {clicks.toLocaleString("ko-KR")}회
+      </span>
     </a>
   );
 }

@@ -9,19 +9,23 @@ type Props = {
 };
 
 export default function LinkList({ links }: Props) {
-  // null: 아직 불러오지 않았거나 DB가 연결되지 않음 → 클릭 수 배지를 숨김
-  const [counts, setCounts] = useState<Record<string, number> | null>(null);
+  // 데이터를 받기 전에는 모든 링크를 0회로 표시하고, 응답이 오면 실제 값으로 갱신
+  const [counts, setCounts] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    fetch("/api/clicks")
+    let cancelled = false;
+    fetch("/api/clicks", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => setCounts(data?.counts ?? null))
-      .catch(() => setCounts(null));
+      .then((data: { counts?: Record<string, number> | null } | null) => {
+        if (!cancelled && data?.counts) setCounts(data.counts);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleClick = (id: string) => {
-    if (!counts) return; // 집계가 꺼져 있으면 기록하지 않음
-
     // 페이지를 떠나도 요청이 전송되도록 sendBeacon 사용
     const body = JSON.stringify({ id });
     const sent =
@@ -35,18 +39,15 @@ export default function LinkList({ links }: Props) {
         keepalive: true,
       }).catch(() => {});
     }
-    setCounts((prev) => (prev ? { ...prev, [id]: (prev[id] ?? 0) + 1 } : prev));
+    // 화면에는 바로 +1 반영
+    setCounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
   };
 
   return (
     <ul className="mt-12 flex w-full flex-col gap-4">
       {links.map((link) => (
         <li key={link.id}>
-          <LinkCard
-            link={link}
-            clicks={counts ? counts[link.id] ?? 0 : undefined}
-            onClick={handleClick}
-          />
+          <LinkCard link={link} clicks={counts[link.id] ?? 0} onClick={handleClick} />
         </li>
       ))}
     </ul>
