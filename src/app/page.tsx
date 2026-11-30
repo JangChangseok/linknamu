@@ -5,8 +5,8 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col items-center px-4 pb-16 pt-12 sm:pt-16">
-      <div className="fixed right-4 top-4">
+    <main className="mx-auto flex min-h-screen w-full max-w-[440px] flex-col items-center px-6 pb-14 pt-20 sm:px-8 sm:pt-24">
+      <div className="fixed right-5 top-5">
         <ThemeToggle />
       </div>
 
@@ -14,7 +14,7 @@ export default function Home() {
 
       <LinkList links={profile.links} />
 
-      <footer className="mt-12 text-xs text-gray-400 dark:text-gray-600">
+      <footer className="mt-auto pt-16 text-[11px] font-medium uppercase tracking-[0.2em] text-stone-400 dark:text-stone-500">
         링크나무
       </footer>
     </main>

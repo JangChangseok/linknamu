@@ -9,3 +9,21 @@
 .dark {
   color-scheme: dark;
 }
+
+/* 크림 → 연한 살구색의 따뜻한 그라데이션 배경 */
+body {
+  background-color: #fbf6ee;
+  background-image:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(255, 226, 196, 0.75), transparent 60%),
+    radial-gradient(50rem 40rem at 110% 110%, rgba(248, 200, 172, 0.55), transparent 60%),
+    linear-gradient(160deg, #fdf8f1 0%, #fbeee2 55%, #f7dfcd 100%);
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-color: #1a1512;
+  background-image:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(120, 72, 44, 0.35), transparent 60%),
+    radial-gradient(50rem 40rem at 110% 110%, rgba(150, 82, 56, 0.25), transparent 60%),
+    linear-gradient(160deg, #1d1714 0%, #221a16 55%, #2a1e18 100%);
+}

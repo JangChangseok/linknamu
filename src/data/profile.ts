@@ -18,25 +18,25 @@ export type Profile = {
 export const profile: Profile = {
   name: "김클로",
   bio: "세계 최강 바이브코더",
-  avatar: "/profile.svg",
+  avatar: "/profile.png",
   links: [
     {
       id: "github",
-      title: "GitHub",
-      url: "https://github.com",
+      title: "💻 GitHub",
+      url: "https://github.com/JangChangseok",
       description: "만들고 있는 프로젝트",
     },
     {
-      id: "linkedin",
-      title: "LinkedIn",
-      url: "https://www.linkedin.com",
-      description: "경력과 이력",
+      id: "blog",
+      title: "📝 블로그",
+      url: "https://blog.naver.com/soma7321",
+      description: "네이버 블로그",
     },
     {
-      id: "blog",
-      title: "Blog",
-      url: "https://velog.io",
-      description: "개발 기록과 회고",
+      id: "email",
+      title: "✉️ 이메일",
+      url: "mailto:soma7321@gmail.com",
+      description: "soma7321@gmail.com",
     },
   ],
 };
